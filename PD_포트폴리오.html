@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>방송 PD 포트폴리오</title>
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --card:#FFFFFF;
+    --ink:#1C1B19;
+    --muted:#6B6A64;
+    --hint:#9A9890;
+    --line:rgba(0,0,0,.10);
+    --line-strong:rgba(0,0,0,.16);
+    --accent:#534AB7;          /* 기여도 강조색 */
+    --thumb:#ECEBE3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:48px 28px 80px;}
+
+  /* ===== 헤더: 이름 / 직함 한 줄만 ===== */
+  .head{display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:14px;
+        padding-bottom:18px; border-bottom:1px solid var(--line-strong); margin-bottom:28px;}
+  .name{font-size:24px; font-weight:600; margin:0; letter-spacing:-.01em;}
+  .name span{color:var(--hint); font-weight:400;}
+  .tagline{font-size:15px; color:var(--muted); margin:6px 0 0;}
+  .contact{display:flex; gap:18px; font-size:14px; color:var(--muted);}
+  .contact a{color:var(--muted); text-decoration:none;}
+  .contact a:hover{color:var(--ink);}
+
+  .section-label{font-size:13px; color:var(--hint); letter-spacing:.04em; margin:0 0 14px;}
+
+  /* ===== 카드 그리드 ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        overflow:hidden; transition:border-color .15s, transform .15s;}
+  .card:hover{border-color:var(--line-strong); transform:translateY(-2px);}
+
+  /* 썸네일: 이미지 넣으려면 .thumb 안에 <img>를 추가하세요 */
+  .thumb{position:relative; aspect-ratio:16/9; background:var(--thumb);
+         display:flex; align-items:center; justify-content:center;}
+  .thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .thumb svg{width:46px; height:46px; opacity:.45;}
+  .dur{position:absolute; right:9px; bottom:9px; font-size:12px; padding:2px 7px;
+       border-radius:7px; background:rgba(255,255,255,.92); color:var(--muted); border:1px solid var(--line);}
+
+  .body{padding:14px 16px 16px;}
+
+  /* 플랫폼 태그: TV / 유튜브 */
+  .plat{display:inline-block; font-size:12px; padding:3px 9px; border-radius:7px; font-weight:500;}
+  .plat.tv{background:#E6F1FB; color:#0C447C;}
+  .plat.yt{background:#FCEBEB; color:#791F1F;}
+
+  .title{font-size:17px; font-weight:600; margin:9px 0 3px; letter-spacing:-.01em;}
+  .meta{font-size:13px; color:var(--muted); margin:0 0 13px;}
+
+  /* 역할 태그 */
+  .roles{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .role{font-size:12px; padding:3px 9px; border-radius:7px; border:1px solid var(--line); color:var(--muted);}
+
+  /* 기여도: 부분편집 / 전체마스터 */
+  .credit{display:flex; align-items:center; gap:9px; padding-top:12px; border-top:1px solid var(--line);}
+  .credit .lbl{font-size:12px; color:var(--hint);}
+  .badge{font-size:13px; font-weight:500; padding:4px 11px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;}
+  .badge .dot{width:7px; height:7px; border-radius:50%;}
+  .badge.master{background:#EEEDFE; color:#3C3489;}      /* 전체마스터 */
+  .badge.master .dot{background:var(--accent);}
+  .badge.partial{background:#F1EFE8; color:#444441;}     /* 부분편집 */
+  .badge.partial .dot{background:#888780;}
+
+  @media (max-width:560px){
+    .wrap{padding:32px 18px 60px;}
+    .name{font-size:21px;}
+    .contact{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 헤더 (이름 / 직함만, 자기소개는 최소화) ===== -->
+  <header class="head">
+    <div>
+      <h1 class="name">홍길동 <span>/ 방송 예능 PD</span></h1>
+      <p class="tagline">예능 연출 · 편집 · 클립 기획</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:email@mail.com">✉ email@mail.com</a>
+      <a href="#">▶ showreel</a>
+    </div>
+  </header>
+
+  <p class="section-label">작업물</p>
+
+  <!-- ===== 카드 1개를 복사해서 붙이면 작업물이 늘어납니다 ===== -->
+  <div class="grid">
+
+    <!-- ▼ 카드 템플릿 (복사해서 사용) ▼ -->
+    <article class="card">
+      <div class="thumb">
+        <!-- 이미지: <img src="썸네일.jpg" alt=""> 를 이 안에 넣으세요 -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span class="dur">12부작</span>
+      </div>
+      <div class="body">
+        <span class="plat tv">TV</span>
+        <h2 class="title">○○○ 라이브</h2>
+        <p class="meta">tvN · 메인 연출</p>
+        <div class="roles">
+          <span class="role">연출</span>
+          <span class="role">편집</span>
+        </div>
+        <div class="credit">
+          <span class="lbl">기여도</span>
+          <span class="badge master"><span class="dot"></span>전체마스터</span>
+        </div>
+      </div>
+    </article>
+    <!-- ▲ 카드 템플릿 끝 ▲ -->
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span class="dur">12:40</span>
+      </div>
+      <div class="body">
+        <span class="plat yt">유튜브</span>
+        <h2 class="title">○○ 스튜디오 웹예능</h2>
+        <p class="meta">채널명 스튜디오 · 누적 4.5M</p>
+        <div class="roles">
+          <span class="role">연출</span>
+          <span class="role">편집</span>
+        </div>
+        <div class="credit">
+          <span class="lbl">기여도</span>
+          <span class="badge master"><span class="dot"></span>전체마스터</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span class="dur">70분</span>
+      </div>
+      <div class="body">
+        <span class="plat tv">TV</span>
+        <h2 class="title">밤늦은 토크쇼</h2>
+        <p class="meta">JTBC · 주 1회</p>
+        <div class="roles">
+          <span class="role">구성</span>
+          <span class="role">편집</span>
+        </div>
+        <div class="credit">
+          <span class="lbl">기여도</span>
+          <span class="badge partial"><span class="dot"></span>부분편집</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span class="dur">3:10</span>
+      </div>
+      <div class="body">
+        <span class="plat yt">유튜브</span>
+        <h2 class="title">하이라이트 클립</h2>
+        <p class="meta">채널명 공식 · 조회수 1.2M</p>
+        <div class="roles">
+          <span class="role">편집</span>
+        </div>
+        <div class="credit">
+          <span class="lbl">기여도</span>
+          <span class="badge partial"><span class="dot"></span>부분편집</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+</body>
+</html>
